@@ -91,13 +91,6 @@ Expected runtime: ~45 seconds (9 × 5s delays + HTTP round-trips).
 │       ├── PollingService.java           # Serial 10-poll loop with Sleeper
 │       └── Sleeper.java                  # Testability seam around Thread.sleep
 ├── src/main/resources/application.yml
-└── src/test/java/com/srm/quiz/
-    ├── service/
-    │   ├── DeduplicationServiceTest.java
-    │   ├── LeaderboardServiceTest.java
-    │   └── PollingServiceTest.java
-    └── client/
-        └── QuizApiClientTest.java
 ```
 
 ## Configuration Reference (`application.yml`)
@@ -144,16 +137,6 @@ Key things to verify from logs:
 - `new-after-dedup` counts decrease or stay flat as duplicates appear in later polls.
 - Final `submittedTotal` equals `expectedTotal` and `isCorrect=true`.
 
-## Test Summary
-
-```
-Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
-
-DeduplicationServiceTest          6 tests  — cross-call dedup, null-safety, composite-key correctness
-LeaderboardServiceTest            9 tests  — aggregation, sort order, submit-once guard, sum integrity
-PollingServiceTest                7 tests  — exactly 10 calls with indices 0..9, 9 sleeps (not 10), InterruptedException propagation
-QuizApiClientTest                 6 tests  — URL construction, retry-once-on-5xx (GET), no retry on 4xx, no retry on POST 5xx
-```
 
 ## Exit Codes
 
@@ -173,7 +156,3 @@ QuizApiClientTest                 6 tests  — URL construction, retry-once-on-5
 5. **`regNo` is always supplied via config or env var.** The app fails fast (exit 2) rather than hit the API with a placeholder.
 6. **Null-safe responses.** A null `events` list or null `PollResponse` body is treated as empty — defensive against server-side oddities.
 
-## Submission
-
-- Public GitHub repo: *(fill in after push)*
-- Format: `https://github.com/<username>/<repo>.git`
