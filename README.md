@@ -66,14 +66,6 @@ java -jar target/quiz-leaderboard-1.0.0.jar
 
 Expected runtime: ~45 seconds (9 × 5s delays + HTTP round-trips).
 
-### Tests
-
-```bash
-./mvnw test
-```
-
-28 unit tests covering all five critical requirements.
-
 ## Project Structure
 
 ```
